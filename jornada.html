@@ -1043,6 +1043,8 @@ const PARADAS = [
   {
     quem:P3, cor:COR.soc, titulo:'Cyberappfin IA: apoio ao analista', sub:'cyberfinia · 10.10.50.19 · a IA sugere, o analista decide',
     sala:`<div class="s-corpo" style="justify-content:center">
+      <div class="ia-grade">
+      <div class="ia-esq">
         <div class="linha" style="grid-template-columns:repeat(3, 1fr)">
           <div class="bloco" style="--cor:${COR.brand}"><span class="rot">Recebe</span><h4>Contexto estruturado</h4><p>O alerta já normalizado e correlacionado: regra, ativo, origem, severidade e histórico.</p></div>
           <div class="bloco" style="--cor:#4ADE80"><span class="rot">Devolve</span><h4>Classificação e resumo</h4><p>Classificação, resumo, nível de confiança e recomendação, que enriquecem o ticket no Zammad.</p></div>
@@ -1059,7 +1061,15 @@ const PARADAS = [
           </div>
           <span class="status-chip">Em evolução: tirar a IA do caminho crítico do Wazuh</span>
         </div>
-      </div>`,
+            </div>
+      <figure class="celular" aria-label="Alerta chegando no canal do SOC no Telegram">
+        <div class="celular-corpo"><span class="celular-ilha" aria-hidden="true"></span>
+          <video src="midia/telegram-alerta.mp4" poster="midia/telegram-alerta.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Gravação do grupo do SOC no Telegram recebendo os alertas do bot"></video>
+        </div>
+        <figcaption>Canal do SOC no Telegram · gravação real dos alertas</figcaption>
+      </figure>
+      </div>
+</div>`,
     notas:'A IA é apoio, não piloto. Ela recebe o alerta já organizado, devolve classificação, resumo, confiança e uma recomendação, e isso entra no ticket. Ela não executa nada no ambiente. O caminho é sempre o mesmo: o evento passa pela correlação, vira caso, gera a tarefa da IA e enriquece o ticket. Ser honesto sobre o que está em evolução: a meta é a IA rodar em paralelo, sem nunca atrasar a abertura do incidente.'
   },
   {

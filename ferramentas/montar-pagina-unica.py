@@ -216,6 +216,8 @@ CAPS.forEach(c => {
   });
   capitulos.appendChild(sec);
 });
+// vídeos em loop: quem pede movimento reduzido recebe o vídeo parado, com controles
+if(REDUZIR) document.querySelectorAll('video[autoplay]').forEach(v => { v.removeAttribute('autoplay'); v.pause(); v.controls = true; });
 
 
 /* ---------- capítulo dos dashboards: o print do Grafana com câmera, holofote e gráficos "se desenhando" ---------- */
@@ -491,6 +493,16 @@ css_pagina = r"""
     border:2px solid currentColor; background:linear-gradient(90deg, currentColor 50%, transparent 50%); box-sizing:border-box; }
   .legenda{ display:flex; gap:18px; font-size:15px; color:var(--cinza); } .legenda b{ color:#15803D; } .legenda b.pend{ color:#A16207; }
   .ordem .bloco{ flex-direction:row; align-items:flex-start; gap:14px; }
+  /* slide da IA: celular com o alerta chegando no Telegram, em loop */
+  .ia-grade{ display:grid; grid-template-columns:minmax(0, 1fr) auto; gap:3vw; align-items:center; }
+  .ia-esq{ display:flex; flex-direction:column; gap:22px; min-width:0; }
+  .celular{ margin:0; display:flex; flex-direction:column; align-items:center; gap:14px; }
+  .celular-corpo{ position:relative; width:clamp(220px, 17vw, 280px); aspect-ratio:384 / 812; border:var(--borda); border-radius:38px;
+                  background:#111; padding:9px; box-shadow:var(--sombra); }
+  .celular-corpo video{ display:block; width:100%; height:100%; object-fit:cover; border-radius:29px; background:#0e1621; }
+  .celular-ilha{ position:absolute; top:16px; left:50%; width:30%; height:18px; margin-left:-15%; background:#111; border-radius:12px; z-index:1; }
+  .celular figcaption{ font:800 12px 'JetBrains Mono', monospace; letter-spacing:.08em; text-transform:uppercase; text-align:center; max-width:28ch; }
+  @media (max-width:900px){ .ia-grade{ grid-template-columns:1fr; } }
   .ordem .num{ font:700 clamp(28px, 2.4vw, 42px)/1 'Space Grotesk', sans-serif; min-width:1.1em; white-space:nowrap; letter-spacing:-.04em; flex-shrink:0; }
   .fluxo{ display:flex; align-items:stretch; gap:8px; }
   .fluxo .passo2{ flex:1; border:var(--borda); border-top:8px solid var(--cor, var(--grc)); background:#fff; padding:10px; display:flex; flex-direction:column; gap:4px; }
